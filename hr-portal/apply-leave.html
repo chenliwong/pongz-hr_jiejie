@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HR Jiejie Portal ☀️ — Apply Leave</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="index.html">☀️ HR Jiejie</a>
+  <a href="index.html">🏠 Home</a>
+  <a href="employees.html">👥 Employees</a>
+  <a href="hr-dashboard.html">🔐 HR Dashboard</a>
+</nav>
+
+<div class="page" style="max-width:680px;">
+
+  <div class="hero">
+    <div style="font-size:2.5rem;">🏖️ Apply for Leave</div>
+    <h1>You deserve a break! 🌸</h1>
+    <p class="subtitle">Fill in the details below and we'll send it to HR for approval.</p>
+  </div>
+
+  <!-- STEP 1: FORM -->
+  <div id="step-form">
+    <div class="card">
+      <h2>📝 Leave Application</h2>
+
+      <div class="form-group">
+        <label>Applying for:</label>
+        <div id="applying-for" style="margin-top:0.3rem;">Loading...</div>
+      </div>
+
+      <form id="leave-form">
+        <div class="form-group">
+          <label for="start-date">📅 From (Start Date)</label>
+          <input type="date" id="start-date" required>
+        </div>
+
+        <div class="form-group">
+          <label for="end-date">📅 To (End Date)</label>
+          <input type="date" id="end-date" required>
+        </div>
+
+        <div class="form-group">
+          <label for="leave-reason">💬 Reason for Leave</label>
+          <select id="leave-reason" required>
+            <option value="">-- Select a reason --</option>
+          </select>
+        </div>
+
+        <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+          <button type="submit" class="btn btn-primary">Review Application 👀</button>
+          <a href="employees.html" class="btn btn-secondary">← Back</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- STEP 2: REVIEW -->
+  <div id="step-review" style="display:none;">
+    <div class="card">
+      <h2>👀 Review Your Application</h2>
+      <p style="color:var(--text-light); margin-bottom:1rem; font-size:0.9rem;">
+        Please double-check everything before confirming!
+      </p>
+      <div id="review-content"></div>
+      <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+        <button id="btn-confirm" class="btn btn-primary">Confirm & Submit ✅</button>
+        <button id="btn-edit"    class="btn btn-secondary">← Edit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 3: DONE -->
+  <div id="step-done" style="display:none;">
+    <div class="card done-section">
+      <div class="big-emoji">🎉</div>
+      <h2>Leave Submitted!</h2>
+      <p>Your application is now pending HR approval. Sit tight and enjoy your Kit-Kat! 🍫</p>
+      <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+        <a href="index.html"     class="btn btn-primary">🏠 Back to Home</a>
+        <a href="employees.html" class="btn btn-secondary">👥 Employees</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+<footer>Made by alipongz for HR Jiejie 💛 &nbsp;|&nbsp; Remember to take your breaks!</footer>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/api.js"></script>
+<script src="js/apply-leave.js"></script>
+</body>
+</html>
