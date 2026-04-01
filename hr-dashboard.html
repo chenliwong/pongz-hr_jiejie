@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HR Jiejie Portal ☀️ — HR Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="index.html">☀️ HR Jiejie</a>
+  <a href="index.html">🏠 Home</a>
+  <a href="employees.html">👥 Employees</a>
+  <a href="hr-dashboard.html" class="active">🔐 HR Dashboard</a>
+</nav>
+
+<div class="page">
+
+  <!-- NOT HR MESSAGE -->
+  <div id="not-hr-msg" style="display:none;">
+    <div class="card login-box">
+      <div class="big-emoji">🚫</div>
+      <h2>Access Denied</h2>
+      <p>This area is for HR Managers only. You are logged in but do not have HR access.</p>
+      <a href="index.html" class="btn btn-secondary" style="display:inline-block;margin-top:1rem;">🏠 Back to Home</a>
+    </div>
+  </div>
+
+  <!-- LOGIN SECTION (shown briefly while checking auth) -->
+  <div id="login-section">
+    <div class="card login-box">
+      <div class="big-emoji">⏳</div>
+      <h2>Checking access...</h2>
+      <p>Please wait while we verify your login.</p>
+    </div>
+  </div>
+
+  <!-- DASHBOARD SECTION -->
+  <div id="dashboard-section" style="display:none;">
+
+    <div class="hero">
+      <div style="font-size:2.5rem;">📊 HR Dashboard</div>
+      <h1>Welcome back, HR Jiejie! 💼</h1>
+      <p class="subtitle">Manage leave applications and your team directory here.</p>
+    </div>
+
+    <!-- Top-level tabs -->
+    <div class="tabs" style="margin-bottom:1.5rem;">
+      <button class="tab-btn active" onclick="switchMainTab('leaves', this)">📋 Leave Applications</button>
+      <button class="tab-btn"        onclick="switchMainTab('employees', this)">👥 Manage Employees</button>
+    </div>
+
+    <!-- ===== LEAVE APPLICATIONS PANEL ===== -->
+    <div id="main-tab-leaves">
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-card stat-pending">
+          <div class="stat-num" id="count-pending">0</div>
+          <div class="stat-label">⏳ Pending</div>
+        </div>
+        <div class="stat-card stat-approved">
+          <div class="stat-num" id="count-approved">0</div>
+          <div class="stat-label">✅ Approved</div>
+        </div>
+        <div class="stat-card stat-rejected">
+          <div class="stat-num" id="count-rejected">0</div>
+          <div class="stat-label">❌ Rejected</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchLeaveTab('pending', this)">⏳ Pending</button>
+          <button class="tab-btn"        onclick="switchLeaveTab('approved', this)">✅ Approved</button>
+          <button class="tab-btn"        onclick="switchLeaveTab('rejected', this)">❌ Rejected</button>
+        </div>
+
+        <div id="tab-pending" class="tab-panel active">
+          <div class="table-wrap">
+            <table>
+              <thead><tr>
+                <th>Employee</th><th>Dept</th><th>From</th><th>To</th>
+                <th>Reason</th><th>Submitted By</th><th>Action</th>
+              </tr></thead>
+              <tbody id="pending-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="tab-approved" class="tab-panel">
+          <div class="table-wrap">
+            <table>
+              <thead><tr>
+                <th>Employee</th><th>Dept</th><th>From</th><th>To</th>
+                <th>Reason</th><th>Submitted By</th><th>Status</th>
+              </tr></thead>
+              <tbody id="approved-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="tab-rejected" class="tab-panel">
+          <div class="table-wrap">
+            <table>
+              <thead><tr>
+                <th>Employee</th><th>Dept</th><th>From</th><th>To</th>
+                <th>Reason</th><th>Submitted By</th><th>Status</th>
+              </tr></thead>
+              <tbody id="rejected-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div><!-- end main-tab-leaves -->
+
+    <!-- ===== MANAGE EMPLOYEES PANEL ===== -->
+    <div id="main-tab-employees" style="display:none;">
+      <div class="card">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; margin-bottom:1.2rem;">
+          <h2 style="margin:0;">👥 Employee Directory</h2>
+          <button class="btn btn-primary" onclick="openAddModal()">➕ Add Employee</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>✨</th><th>Name</th><th>Department</th><th>Actions</th>
+            </tr></thead>
+            <tbody id="emp-mgr-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div><!-- end main-tab-employees -->
+
+  </div><!-- end dashboard-section -->
+
+</div><!-- end page -->
+
+<!-- ===== EMPLOYEE MODAL ===== -->
+<div class="modal-overlay" id="emp-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeEmpModal()">✕</button>
+    <h3 id="emp-modal-title">Add Employee</h3>
+
+    <div class="form-group">
+      <label>Name</label>
+      <input type="text" id="emp-name-input" placeholder="Full name">
+    </div>
+    <div class="form-group">
+      <label>Department</label>
+      <input type="text" id="emp-dept-input" placeholder="e.g. Engineering">
+    </div>
+    <div class="form-group">
+      <label>Pick an Emoji</label>
+      <input type="hidden" id="emp-emoji-val" value="🌸">
+      <div class="emoji-picker" id="emoji-picker"></div>
+    </div>
+
+    <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:1rem;">
+      <button class="btn btn-primary" onclick="saveEmpModal()">💾 Save</button>
+      <button class="btn btn-secondary" onclick="closeEmpModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="dash-toast"></div>
+<footer>Made by alipongz for HR Jiejie 💛 &nbsp;|&nbsp; Remember to take your breaks!</footer>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/api.js"></script>
+<script src="js/hr-dashboard.js"></script>
+<script>
+  // Build emoji picker
+  window.addEventListener("DOMContentLoaded", function() {
+    var picker = document.getElementById("emoji-picker");
+    EMOJI_OPTIONS.forEach(function(em) {
+      var span = document.createElement("span");
+      span.className = "emoji-opt";
+      span.textContent = em;
+      span.dataset.emoji = em;
+      span.onclick = function() { onEmojiPick(this); };
+      picker.appendChild(span);
+    });
+  });
+
+  function switchMainTab(name, btn) {
+    document.getElementById("main-tab-leaves").style.display    = name === "leaves"    ? "block" : "none";
+    document.getElementById("main-tab-employees").style.display = name === "employees" ? "block" : "none";
+    document.querySelectorAll(".tabs:first-of-type .tab-btn").forEach(function(b) { b.classList.remove("active"); });
+    if (btn) btn.classList.add("active");
+  }
+
+  function switchLeaveTab(name, btn) {
+    document.querySelectorAll("#main-tab-leaves .tab-panel").forEach(function(p) { p.classList.remove("active"); });
+    document.getElementById("tab-" + name).classList.add("active");
+    // update only the inner tab buttons
+    var innerBtns = document.querySelectorAll("#main-tab-leaves .tabs .tab-btn");
+    innerBtns.forEach(function(b) { b.classList.remove("active"); });
+    if (btn) btn.classList.add("active");
+  }
+</script>
+</body>
+</html>
